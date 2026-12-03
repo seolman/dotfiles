@@ -1,0 +1,7 @@
+[user]
+	email = tjfehdgns@gmail.com
+	name = seolman
+[init]
+	defaultBranch = main
+[core]
+	safecrlf = false
