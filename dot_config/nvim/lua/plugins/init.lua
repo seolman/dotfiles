@@ -16,4 +16,5 @@ vim.pack.add({
   "https://github.com/neovim/nvim-lspconfig",
   -- Portable package manager for LSP servers, DAP servers, linters, and formatters
   "https://github.com/mason-org/mason.nvim",
+  { src = 'https://github.com/code-2026-theme/nvim', name = 'code-2026' },
 })
