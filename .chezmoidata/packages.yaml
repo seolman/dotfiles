@@ -9,6 +9,7 @@ packages:
       - fd
       - fzf
       - git
+      # - neovim
       - ripgrep
       - tmux
       - unzip
@@ -42,6 +43,7 @@ packages:
       - fd
       - fzf
       - git
+      # - neovim
       - ripgrep
     casks: []
 
