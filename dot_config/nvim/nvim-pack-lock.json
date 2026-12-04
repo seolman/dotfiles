@@ -11,10 +11,6 @@
     "nvim-lspconfig": {
       "rev": "05588aab66016c6836634b87ca2d392d097515f2",
       "src": "https://github.com/neovim/nvim-lspconfig"
-    },
-    "vscode.nvim": {
-      "rev": "a2aee499c7276228956eee6313b60639ea37a741",
-      "src": "https://github.com/Mofiqul/vscode.nvim"
     }
   }
 }
