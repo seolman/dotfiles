@@ -73,6 +73,9 @@ rex.unbind("ctrl+alt+t", "session.undo_close")
 rex.bind("ctrl+g>c", "client.tab.new")
 rex.bind("ctrl+g>n", "client.tab.next")
 rex.bind("ctrl+g>p", "client.tab.previous")
+for i = 1, 9 do
+  rex.bind("ctrl+g>" .. tostring(i), "client.tab.goto", { index = i })
+end
 rex.bind("ctrl+g>v", "pane.split.right")
 rex.bind("ctrl+g>s", "pane.split.down")
 rex.bind("ctrl+g>h", "pane.focus.left")
@@ -87,6 +90,16 @@ rex.bind("ctrl+g>z", "pane.zoom")
 rex.bind("ctrl+g>x", "pane.close")
 rex.bind("ctrl+g>w", "pane.go_to")
 rex.bind("ctrl+g>[", "pane.copy_mode.enter")
+
+rex.mode("resize", { exclusive = true })
+rex.bind("ctrl+g>r", "client.mode.enter", { name = "resize" })
+rex.bind("resize/h", "pane.resize", { direction = "left" })
+rex.bind("resize/j", "pane.resize", { direction = "down" })
+rex.bind("resize/k", "pane.resize", { direction = "up" })
+rex.bind("resize/l", "pane.resize", { direction = "right" })
+rex.bind("resize/=", "pane.balance")
+rex.bind("resize/escape", "client.mode.exit")
+rex.bind("resize/enter", "client.mode.exit")
 
 rex.bind("ctrl+g>ctrl+g", "pane.send_key", { key = "ctrl+g" })
 
