@@ -128,7 +128,6 @@ local opt = vim.opt
 -- 'cinwords' ('cinw') - words where 'si' and 'cin' add an indent
 -- opt.cinwords = "if,else,while,do,for,switch"
 
--- TODO
 -- 'clipboard' ('cb') - use the clipboard as the unnamed register
 -- opt.clipboard = ""
 
@@ -168,7 +167,6 @@ opt.completeopt = { "menuone", "noselect", "popup" }
 -- 'concealcursor' ('cocu') - whether concealable text is hidden in cursor line
 -- opt.concealcursor = ""
 
--- TODO
 -- 'conceallevel' ('cole') - whether concealable text is shown or hidden
 -- opt.conceallevel = 0
 
@@ -205,7 +203,6 @@ opt.completeopt = { "menuone", "noselect", "popup" }
 -- 'dictionary' ('dict') - list of file names used for keyword completion
 -- opt.dictionary = ""
 
--- TODO
 -- 'diff' - use diff mode for the current window
 -- opt.diff = false
 
@@ -299,7 +296,7 @@ opt.expandtab = true
 -- 'foldcolumn' ('fdc') - width of the column used to indicate folds
 -- opt.foldcolumn = "0"
 
--- TODO
+-- TODO: how to use fold in neovim
 -- 'foldenable' ('fen') - set to display all folds open
 -- opt.foldenable = true
 
@@ -587,7 +584,6 @@ opt.number = true
 -- 'numberwidth' ('nuw') - number of columns used for the line number
 -- opt.numberwidth = 4
 
--- TODO
 -- 'omnifunc' ('ofu') - function for filetype-specific completion
 -- opt.omnifunc = ""
 
