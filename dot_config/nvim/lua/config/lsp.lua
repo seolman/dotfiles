@@ -136,6 +136,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     -- Use <C-n>/<C-p> to cycle items and <C-y> to confirm selection.
     if client:supports_method("textDocument/completion") then
       vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
+      vim.keymap.set("i", "<C-x><C-o>", vim.lsp.completion.get, { buffer = ev.buf, desc = "LSP: Trigger completion" })
     end
 
     -- Enable native Inlay Hints if supported by the server (:h vim.lsp.inlay_hint)
