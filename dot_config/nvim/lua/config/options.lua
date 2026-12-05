@@ -135,7 +135,6 @@ local opt = vim.opt
 -- 'cmdheight' ('ch') - number of lines to use for the command-line
 opt.cmdheight = 0
 
--- TODO
 -- 'cmdwinheight' ('cwh') - height of the command-line window
 -- opt.cmdwinheight = 7
 
@@ -206,6 +205,7 @@ opt.completeopt = { "menuone", "noselect", "popup" }
 -- 'dictionary' ('dict') - list of file names used for keyword completion
 -- opt.dictionary = ""
 
+-- TODO
 -- 'diff' - use diff mode for the current window
 -- opt.diff = false
 
@@ -333,7 +333,6 @@ opt.expandtab = true
 -- 'foldtext' ('fdt') - expression used to display for a closed fold
 -- opt.foldtext = "foldtext()"
 
--- TODO
 -- 'follow' - multicursor: motions cascade to all cursors
 -- opt.follow = false
 
@@ -620,11 +619,9 @@ opt.number = true
 -- 'previewheight' ('pvh') - height of the preview window
 -- opt.previewheight = 12
 
--- TODO
 -- 'previewwindow' ('pvw') - identifies the preview window
 -- opt.previewwindow = false
 
--- TODO
 -- 'pumheight' ('ph') - maximum number of items to show in the popup menu
 -- opt.pumheight = 0
 
