@@ -1,25 +1,33 @@
 [user]
-	email = tjfehdgns@gmail.com
 	name = seolman
+	email = tjfehdgns@gmail.com
+
 [init]
 	defaultBranch = main
+
 [core]
 	editor = nvim
 	safecrlf = false
+
 [diff]
 	algorithm = histogram
 	colorMoved = default
 	tool = nvim_difftool
+
 [difftool]
 	prompt = false
 	trustExitCode = true
+
 [difftool "nvim_difftool"]
 	cmd = nvim -c \"packadd nvim.difftool\" -d \"$LOCAL\" \"$REMOTE\"
+
 [merge]
 	conflictstyle = zdiff3
 	tool = nvimdiff
+
 [mergetool]
 	keepBackup = false
 	prompt = false
+
 [alias]
 	dt = difftool -d --no-symlinks
