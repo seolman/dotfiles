@@ -30,4 +30,4 @@
 	prompt = false
 
 [alias]
-	dt = difftool -d --no-symlinks
+	dt = difftool -d
