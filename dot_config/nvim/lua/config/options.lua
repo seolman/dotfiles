@@ -353,10 +353,12 @@ opt.expandtab = true
 -- opt.fsync = false
 
 -- 'grepformat' ('gfm') - format of 'grepprg' output
--- opt.grepformat = "%f:%l:%c:%m,%f:%l:%m"
+opt.grepformat = "%f:%l:%c:%m,%f:%l:%m"
 
 -- 'grepprg' ('gp') - program to use for ":grep"
--- opt.grepprg = "findstr /n"
+if vim.fn.executable("rg") == 1 then
+  opt.grepprg = "rg --vimgrep --smart-case"
+end
 
 -- 'guicursor' ('gcr') - GUI: settings for cursor shape and blinking
 -- opt.guicursor = "n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20,t:block-blinkon500-blinkoff500-TermCursor"
@@ -979,7 +981,7 @@ opt.undofile = true
 -- opt.wildignore = ""
 
 -- 'wildignorecase' ('wic') - ignore case when completing file names
--- opt.wildignorecase = false
+opt.wildignorecase = true
 
 -- TODO
 -- 'wildmenu' ('wmnu') - use menu for command line completion
@@ -989,7 +991,7 @@ opt.undofile = true
 -- opt.wildmode = { "full" }
 
 -- 'wildoptions' ('wop') - specifies how command line completion is done
--- opt.wildoptions = { "pum", "tagfile" }
+opt.wildoptions = { "pum", "tagfile", "fuzzy" }
 
 -- 'winaltkeys' ('wak') - when the windows system handles ALT keys
 -- opt.winaltkeys = "menu"
