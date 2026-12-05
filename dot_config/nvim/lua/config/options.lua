@@ -216,7 +216,7 @@ opt.completeopt = { "menuone", "noselect", "popup" }
 -- opt.diffexpr = ""
 
 -- 'diffopt' ('dip') - options for using diff mode
--- opt.diffopt = { "internal", "filler", "closeoff", "linematch:40" }
+opt.diffopt = { "internal", "filler", "closeoff", "linematch:60", "algorithm:histogram", "indent-heuristic", "vertical" }
 
 -- 'digraph' ('dg') - enable the entering of digraphs in Insert mode
 -- opt.digraph = false
