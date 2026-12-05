@@ -10,6 +10,7 @@ AGENTS.md
 {{- else }}
 # Ignore Windows-only directories and scripts on Linux and macOS
 AppData/**
+Documents/**
 .chezmoiscripts/install-packages.ps1
 {{- end }}
 
