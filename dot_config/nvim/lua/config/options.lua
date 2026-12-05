@@ -983,7 +983,6 @@ opt.undofile = true
 -- 'wildignorecase' ('wic') - ignore case when completing file names
 opt.wildignorecase = true
 
--- TODO
 -- 'wildmenu' ('wmnu') - use menu for command line completion
 -- opt.wildmenu = true
 
