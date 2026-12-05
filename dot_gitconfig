@@ -11,12 +11,10 @@
 
 [diff]
 	algorithm = histogram
-	colorMoved = default
 	tool = nvim_difftool
 
 [difftool]
 	prompt = false
-	trustExitCode = true
 
 [difftool "nvim_difftool"]
 	cmd = nvim -c \"packadd nvim.difftool\" -d \"$LOCAL\" \"$REMOTE\"
@@ -28,6 +26,3 @@
 [mergetool]
 	keepBackup = false
 	prompt = false
-
-[alias]
-	dt = difftool -d
