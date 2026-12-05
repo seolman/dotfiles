@@ -988,7 +988,7 @@ opt.wildignorecase = true
 -- opt.wildmenu = true
 
 -- 'wildmode' ('wim') - mode for 'wildchar' command-line expansion
--- opt.wildmode = { "full" }
+opt.wildmode = { "noselect:lastused", "full" }
 
 -- 'wildoptions' ('wop') - specifies how command line completion is done
 opt.wildoptions = { "pum", "tagfile", "fuzzy" }
