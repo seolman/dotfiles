@@ -37,15 +37,3 @@ function _G.FindFiles(cmdarg, _cmdcomplete)
   end
   return vim.fn.matchfuzzy(files, cmdarg)
 end
-
--- Populate Quickfix list with fuzzy-matched files without leaving the current buffer
-vim.api.nvim_create_user_command("Find", function(opts)
-  local files = _G.FindFiles(opts.args, false)
-  local items = vim.tbl_map(function(path)
-    return { filename = path, lnum = 1, col = 1, text = path }
-  end, files)
-  vim.fn.setqflist({}, "r", { title = "Find " .. opts.args, items = items })
-  if #items == 0 then
-    vim.notify("No matching files", vim.log.levels.INFO)
-  end
-end, { nargs = "?", complete = "file", desc = "Fuzzy-find files into quickfix list" })
