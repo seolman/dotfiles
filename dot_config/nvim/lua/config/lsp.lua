@@ -141,7 +141,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     -- Enable native Inlay Hints if supported by the server (:h vim.lsp.inlay_hint)
     if client:supports_method("textDocument/inlayHint") then
-      vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
+      -- vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
 
       -- Toggle Inlay Hints for the current buffer with `grh` (matches native `gr*` prefix)
       vim.keymap.set("n", "grh", function()
