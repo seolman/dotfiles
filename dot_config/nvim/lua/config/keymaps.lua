@@ -21,3 +21,8 @@ map("n", "G", "Gzz", { desc = "Go to last line and center" })
 -- Stay in visual mode when indenting
 map("x", "<", "<gv", { desc = "Indent left and keep selection" })
 map("x", ">", ">gv", { desc = "Indent right and keep selection" })
+
+-- System clipboard
+map({ "n", "x" }, "<leader>y", '"+y', { desc = "Yank to system clipboard" })
+map({ "n", "x" }, "<leader>p", '"+p', { desc = "Paste from system clipboard after cursor" })
+map({ "n", "x" }, "<leader>P", '"+P', { desc = "Paste from system clipboard before cursor" })
