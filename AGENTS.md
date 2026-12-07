@@ -16,6 +16,7 @@ The repository root is the chezmoi source directory (no `.chezmoiroot`).
 - `.gitattributes` — Enforces `LF` by default and `CRLF` for `.bat`, `.cmd`, `.ps1`, `.ps1.tmpl`
 - `dot_config/nvim/` — Neovim config source (`~/.config/nvim` across OSes, symlinked from `%LOCALAPPDATA%\nvim` on Windows)
 - `AppData/Local/symlink_nvim.tmpl` — Windows symlink (`~/AppData/Local/nvim` -> `~/.config/nvim`)
+- `dot_config/tmux/` — Linux tmux config (`~/.config/tmux/tmux.conf`)
 
 ## Commands
 
@@ -32,6 +33,9 @@ chezmoi apply
 
 # Verify Neovim Lua syntax (when nvim is available)
 nvim --headless "+lua require('config')" +qa
+
+# Verify tmux configuration in an isolated server (when tmux is available)
+tmux -L test -f dot_config/tmux/tmux.conf new-session -d \; kill-server
 ```
 
 ## Conventions
