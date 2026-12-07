@@ -26,3 +26,11 @@ map("x", ">", ">gv", { desc = "Indent right and keep selection" })
 map({ "n", "x" }, "<leader>y", '"+y', { desc = "Yank to system clipboard" })
 map({ "n", "x" }, "<leader>p", '"+p', { desc = "Paste from system clipboard after cursor" })
 map({ "n", "x" }, "<leader>P", '"+P', { desc = "Paste from system clipboard before cursor" })
+
+-- Quickfix list
+map("n", "<leader>q", function()
+  local qf_open = vim.iter(vim.fn.getwininfo()):any(function(win)
+    return win.quickfix == 1
+  end)
+  vim.cmd(qf_open and "cclose" or "copen")
+end, { desc = "Toggle quickfix list" })
