@@ -34,3 +34,7 @@ map("n", "<leader>q", function()
   end)
   vim.cmd(qf_open and "cclose" or "copen")
 end, { desc = "Toggle quickfix list" })
+
+-- Native search
+map("n", "<leader>f", ":find ", { desc = "Find file (fuzzy)" })
+map("n", "<leader>/", ":grep! -- ", { desc = "Grep project into quickfix" })
