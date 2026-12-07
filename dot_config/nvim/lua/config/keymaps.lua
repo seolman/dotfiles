@@ -36,5 +36,5 @@ map("n", "<leader>q", function()
 end, { desc = "Toggle quickfix list" })
 
 -- Native search
-map("n", "<leader>f", ":find ", { desc = "Find file (fuzzy)" })
+map("n", "<leader>f", ":Find ", { desc = "Find files into quickfix (fuzzy)" })
 map("n", "<leader>/", ":grep! -- ", { desc = "Grep project into quickfix" })
