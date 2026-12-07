@@ -285,7 +285,7 @@ opt.expandtab = true
 -- opt.fillchars = ""
 
 -- 'findfunc' ('ffu') - function to be called for the |:find| command
--- opt.findfunc = ""
+opt.findfunc = "v:lua.FindFiles"
 
 -- 'fixendofline' ('fixeol') - make sure last line in file has <EOL>
 -- opt.fixendofline = true
