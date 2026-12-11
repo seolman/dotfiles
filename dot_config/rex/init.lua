@@ -107,9 +107,12 @@ rex.action({
 
     if view and view.windows then
       for _, win in ipairs(view.windows) do
-        if win.id == view.active_window_id or win.focused then
-          if win.layers and #win.layers > 0 then
-            has_floating = true
+        if win.window_id == view.active_window_id then
+          for _, layer in ipairs(win.layers or {}) do
+            if layer.kind == "floating" then
+              has_floating = true
+              break
+            end
           end
           break
         end
