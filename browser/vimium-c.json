@@ -10,6 +10,7 @@
 		"map l scrollRight",
 		"map gg scrollToTop",
 		"map G scrollToBottom",
+		"unmap 0",
 		"map 0 scrollToLeft",
 		"map $ scrollToRight",
 		"map <c-d> scrollPageDown",
