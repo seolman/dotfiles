@@ -23,6 +23,8 @@ Cross-platform dotfiles managed with **chezmoi**, prioritizing **Windows** first
 ├── AppData/
 │   └── Local/
 │       └── symlink_nvim.tmpl   # Windows symlink (~/AppData/Local/nvim -> ~/.config/nvim)
+├── browser/
+│   └── vimium-c.json           # Vimium C extension settings backup (manual Export/Import)
 └── dot_config/
     ├── nvim/                   # Neovim config (~/.config/nvim)
     │   ├── init.lua
@@ -94,6 +96,15 @@ Pure built-in tmux configuration with Vim motions, zero external plugins, TrueCo
 | `Prefix` + `M-h` / `M-l` | Swap window left / right |
 | `Prefix` + `[` or `Esc` | Enter Vi copy mode (`v` char, `V` line, `C-v` block, `y` yank) |
 | `Prefix` + `r` | Reload `~/.config/tmux/tmux.conf` |
+
+---
+
+## Browser (Vimium C)
+
+Vimium C extension settings are stored in `browser/vimium-c.json` (excluded from chezmoi target deployment via `.chezmoiignore`).
+
+- **Backup**: In the Vimium C options page, click **Export Settings** and save/overwrite `browser/vimium-c.json`.
+- **Restore**: Open the Vimium C options page on a new browser/machine and click **Import Settings** with `browser/vimium-c.json`.
 
 ---
 

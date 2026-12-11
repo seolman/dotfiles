@@ -1,8 +1,10 @@
-# Ignore repository metadata in target home directory
+# Ignore repository metadata and manual backup files in target home directory
 README.md
 README.KO.md
 LICENSE.md
 AGENTS.md
+browser
+browser/**
 
 {{- if eq .chezmoi.os "windows" }}
 # Ignore Unix package script on Windows

@@ -23,6 +23,8 @@
 ├── AppData/
 │   └── Local/
 │       └── symlink_nvim.tmpl   # Windows 심볼릭 링크 (~/AppData/Local/nvim -> ~/.config/nvim)
+├── browser/
+│   └── vimium-c.json           # Vimium C 확장 프로그램 설정 백업 (수동 Export/Import)
 └── dot_config/
     ├── nvim/                   # Neovim 설정 (~/.config/nvim)
     │   ├── init.lua
@@ -94,6 +96,15 @@
 | `Prefix` + `M-h` / `M-l` | 창 위치 좌/우 이동 |
 | `Prefix` + `[` 또는 `Esc` | Vi 복사 모드 진입 (`v` 문자, `V` 줄, `C-v` 블록, `y` 복사) |
 | `Prefix` + `r` | `~/.config/tmux/tmux.conf` 설정 다시 불러오기 |
+
+---
+
+## 브라우저 (Vimium C)
+
+Vimium C 확장 프로그램 설정은 `browser/vimium-c.json`에 보관합니다(`.chezmoiignore`에 등록되어 홈 디렉토리에는 배포되지 않습니다).
+
+- **백업**: Vimium C 옵션 페이지에서 **Export Settings**로 내보낸 뒤 `browser/vimium-c.json`에 덮어씁니다.
+- **복원**: 새 브라우저나 기기의 Vimium C 옵션 페이지에서 **Import Settings**로 `browser/vimium-c.json`을 불러옵니다.
 
 ---
 
