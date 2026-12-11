@@ -1,5 +1,9 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
   "defaultThinkingLevel": "low",
+  "quietStartup": "header",
+  "terminal": {
+    "showTerminalProgress": true
+  },
   "lastChangelogVersion": "1.9.0"
 }
