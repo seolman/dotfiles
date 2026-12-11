@@ -93,17 +93,10 @@ rex.bind("ctrl+g>z", "pane.zoom")
 rex.bind("ctrl+g>x", "pane.close")
 rex.bind("ctrl+g>w", "pane.go_to")
 rex.bind("ctrl+g>[", "pane.copy_mode.enter")
-
-rex.mode("resize", { exclusive = true })
-
-rex.bind("ctrl+g>r", "client.mode.enter", { name = "resize" })
-rex.bind("resize/h", "pane.resize", { direction = "left" })
-rex.bind("resize/j", "pane.resize", { direction = "down" })
-rex.bind("resize/k", "pane.resize", { direction = "up" })
-rex.bind("resize/l", "pane.resize", { direction = "right" })
-rex.bind("resize/=", "pane.balance")
-rex.bind("resize/escape", "client.mode.exit")
-rex.bind("resize/enter", "client.mode.exit")
+rex.bind("ctrl+g>shift+s", "session.switch")
+rex.bind("ctrl+g>shift+4", "session.rename")
+rex.bind("ctrl+g>shift+9", "session.previous")
+rex.bind("ctrl+g>shift+0", "session.next")
 
 rex.action({
   name = "toggle_floating_pane",
@@ -132,5 +125,17 @@ rex.action({
 })
 
 rex.bind("ctrl+g>f", "toggle_floating_pane")
+
+rex.mode("resize", { exclusive = true })
+
+rex.bind("ctrl+g>r", "client.mode.enter", { name = "resize" })
+rex.bind("resize/h", "pane.resize", { direction = "left" })
+rex.bind("resize/j", "pane.resize", { direction = "down" })
+rex.bind("resize/k", "pane.resize", { direction = "up" })
+rex.bind("resize/l", "pane.resize", { direction = "right" })
+rex.bind("resize/=", "pane.balance")
+rex.bind("resize/escape", "client.mode.exit")
+rex.bind("resize/enter", "client.mode.exit")
+
 rex.bind("ctrl+g>ctrl+g", "pane.send_key", { key = "ctrl+g" })
 
