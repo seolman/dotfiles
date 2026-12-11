@@ -105,5 +105,32 @@ rex.bind("resize/=", "pane.balance")
 rex.bind("resize/escape", "client.mode.exit")
 rex.bind("resize/enter", "client.mode.exit")
 
+rex.action({
+  name = "toggle_floating_pane",
+  title = "Toggle Floating Pane",
+  run = function()
+    local view = rex.session.view()
+    local has_floating = false
+
+    if view and view.windows then
+      for _, win in ipairs(view.windows) do
+        if win.id == view.active_window_id or win.focused then
+          if win.layers and #win.layers > 0 then
+            has_floating = true
+          end
+          break
+        end
+      end
+    end
+
+    if has_floating then
+      rex.client.queue("pane.minimize_all_floating")
+    else
+      rex.client.queue("pane.new_floating")
+    end
+  end,
+})
+
+rex.bind("ctrl+g>f", "toggle_floating_pane")
 rex.bind("ctrl+g>ctrl+g", "pane.send_key", { key = "ctrl+g" })
 
