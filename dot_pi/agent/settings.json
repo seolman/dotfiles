@@ -6,5 +6,11 @@
   "terminal": {
     "showTerminalProgress": true
   },
-  "lastChangelogVersion": "1.9.0"
+  "lastChangelogVersion": "1.9.0",
+  "packages": [
+    "npm:@juanbenjumea/pi-agy"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:@juanbenjumea/pi-agy\",\"scope\":\"user\"}": "0.10.4"
+  }
 }
