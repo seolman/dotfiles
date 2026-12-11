@@ -95,8 +95,6 @@ rex.bind("ctrl+g>w", "pane.go_to")
 rex.bind("ctrl+g>[", "pane.copy_mode.enter")
 rex.bind("ctrl+g>shift+s", "session.switch")
 rex.bind("ctrl+g>shift+4", "session.rename")
-rex.bind("ctrl+g>shift+9", "session.previous")
-rex.bind("ctrl+g>shift+0", "session.next")
 
 rex.action({
   name = "toggle_floating_pane",
