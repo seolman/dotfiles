@@ -60,8 +60,9 @@ local servers = {
   { config = "clangd",        bin = "clangd",                     mason = "clangd" },
   { config = "rust_analyzer",  bin = "rust-analyzer",              mason = "rust-analyzer" },
   { config = "gopls",          bin = "gopls",                      mason = "gopls" },
-  { config = "marksman",       bin = "marksman",                   mason = "marksman" },
-  { config = "markdown_oxide", bin = "markdown-oxide",             mason = "markdown-oxide" },
+  { config = "marksman",       bin = "marksman",                    mason = "marksman" },
+  { config = "markdown_oxide", bin = "markdown-oxide",              mason = "markdown-oxide" },
+  { config = "jsonls",         bin = "vscode-json-language-server", mason = "json-lsp" },
 }
 
 -- Auto-install missing servers via Mason only when not present in system PATH
