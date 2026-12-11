@@ -1,0 +1,26 @@
+{
+  "providers": {
+    "radiance": {
+      "baseUrl": "http://192.168.8.69:9931/v1",
+      "api": "openai-completions",
+      "apiKey": "local",
+      "models": [
+        {
+          "id": "qwen4-35b-a3b-uncensored-iq4r",
+          "name": "Qwen4 35B-A3B (Radiance)",
+          "reasoning": true,
+          "input": ["text", "image"],
+          "contextWindow": 200000,
+          "maxTokens": 16384,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    }
+  }
+}
+
