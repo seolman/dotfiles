@@ -34,5 +34,13 @@
 		"map ]t nextTab",
 		"map [t previousTab",
 		"map ? showHelp"
-	]
+	],
+	"searchEngines": [
+		"\\:i: vimium://sed/s/^//,lower\\ $S re= Lower case",
+		"v.m|math: vimium://math\\ $S re= Calculate",
+		"v.p: vimium://parse\\ $S re= Redo Search",
+		"js\\:|Js: javascript:\\ $S; JavaScript"
+	],
+	"searchUrl": "https://duckduckgo.com/?q=$s DuckDuckGo",
+	"vimSync": true
 }
