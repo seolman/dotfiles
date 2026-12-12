@@ -6,7 +6,7 @@
   "terminal": {
     "showTerminalProgress": true
   },
-  "lastChangelogVersion": "1.9.0",
+  "lastChangelogVersion": "1.9.1",
   "packages": [
     "npm:@juanbenjumea/pi-agy"
   ],
