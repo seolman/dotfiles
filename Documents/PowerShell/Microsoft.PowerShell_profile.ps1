@@ -205,3 +205,16 @@ Invoke-Expression (&jump shell pwsh | Out-String)
 oh-my-posh init pwsh --config "onehalf.minimal" | Invoke-Expression
 
 Set-PSReadLineOption -EditMode Emacs
+
+Invoke-Expression (& { (zoxide init powershell | Out-String) })
+
+function y {
+  $tmp = (New-TemporaryFile).FullName
+	yazi.exe @args --cwd-file="$tmp"
+	$cwd = Get-Content -Path $tmp -Encoding UTF8
+	if ($cwd -and $cwd -ne $PWD.Path -and (Test-Path -LiteralPath $cwd -PathType Container)) {
+		Set-Location -LiteralPath (Resolve-Path -LiteralPath $cwd).Path
+	}
+	Remove-Item -Path $tmp
+}
+
