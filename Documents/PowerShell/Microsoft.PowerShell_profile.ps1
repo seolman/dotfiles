@@ -200,8 +200,6 @@ function PSConsoleHostReadLine {
 # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 # DO NOT MODIFY -- coreutils -- 60b36fc6-2d59-49df-be51-28dd2f4c3c9a
 
-Invoke-Expression (&jump shell pwsh | Out-String)
-
 oh-my-posh init pwsh --config "onehalf.minimal" | Invoke-Expression
 
 Set-PSReadLineOption -EditMode Emacs
