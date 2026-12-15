@@ -208,6 +208,8 @@ Set-PSReadLineOption -EditMode Emacs
 
 Invoke-Expression (& { (zoxide init powershell | Out-String) })
 
+$env:YAZI_FILE_ONE = 'C:\Program Files\Git\usr\bin\file.exe'
+
 function y {
   $tmp = (New-TemporaryFile).FullName
 	yazi.exe @args --cwd-file="$tmp"
@@ -217,4 +219,3 @@ function y {
 	}
 	Remove-Item -Path $tmp
 }
-
