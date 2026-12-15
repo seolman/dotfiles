@@ -202,6 +202,6 @@ function PSConsoleHostReadLine {
 
 Invoke-Expression (&jump shell pwsh | Out-String)
 
-oh-my-posh init pwsh --config "star" | Invoke-Expression
+oh-my-posh init pwsh --config "onehalf.minimal" | Invoke-Expression
 
 Set-PSReadLineOption -EditMode Emacs
