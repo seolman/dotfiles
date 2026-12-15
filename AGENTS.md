@@ -17,6 +17,8 @@ The repository root is the chezmoi source directory (no `.chezmoiroot`).
 - `dot_config/nvim/` — Neovim config source (`~/.config/nvim` across OSes, symlinked from `%LOCALAPPDATA%\nvim` on Windows)
 - `AppData/Local/symlink_nvim.tmpl` — Windows symlink (`~/AppData/Local/nvim` -> `~/.config/nvim`)
 - `dot_config/tmux/` — Linux tmux config (`~/.config/tmux/tmux.conf`)
+- `dot_config/yazi/` — Yazi config source (`~/.config/yazi` across OSes, symlinked from `%AppData%\yazi\config` on Windows)
+- `AppData/Roaming/yazi/symlink_config.tmpl` — Windows symlink (`~/AppData/Roaming/yazi/config` -> `~/.config/yazi`)
 
 ## Commands
 

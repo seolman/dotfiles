@@ -21,8 +21,11 @@
 ├── README.md                   # 영문 문서
 ├── README.KO.md                # 한국어 문서
 ├── AppData/
-│   └── Local/
-│       └── symlink_nvim.tmpl   # Windows 심볼릭 링크 (~/AppData/Local/nvim -> ~/.config/nvim)
+│   ├── Local/
+│   │   └── symlink_nvim.tmpl   # Windows 심볼릭 링크 (~/AppData/Local/nvim -> ~/.config/nvim)
+│   └── Roaming/
+│       └── yazi/
+│           └── symlink_config.tmpl # Windows 심볼릭 링크 (~/AppData/Roaming/yazi/config -> ~/.config/yazi)
 ├── browser/
 │   └── vimium-c.json           # Vimium C 확장 프로그램 설정 백업 (수동 Export/Import)
 └── dot_config/
@@ -39,8 +42,12 @@
     │       │   └── lsp.lua
     │       └── plugins/
     │           └── init.lua
-    └── tmux/
-        └── tmux.conf           # Linux tmux 설정 (~/.config/tmux/tmux.conf)
+    ├── tmux/
+    │   └── tmux.conf           # Linux tmux 설정 (~/.config/tmux/tmux.conf)
+    └── yazi/                   # Yazi 설정 (~/.config/yazi)
+        ├── yazi.toml
+        ├── keymap.toml
+        └── theme.toml
 ```
 
 ---
@@ -96,6 +103,18 @@
 | `Prefix` + `M-h` / `M-l` | 창 위치 좌/우 이동 |
 | `Prefix` + `[` 또는 `Esc` | Vi 복사 모드 진입 (`v` 문자, `V` 줄, `C-v` 블록, `y` 복사) |
 | `Prefix` + `r` | `~/.config/tmux/tmux.conf` 설정 다시 불러오기 |
+
+---
+
+## Yazi (Linux & Windows)
+
+Yazi의 오버라이드 모델과 JSON 스키마 헤더(`#:schema`)를 기반으로 구성한 터미널 파일 매니저 설정입니다 (`~/.config/yazi`, Windows에서는 `%AppData%\yazi\config` 심볼릭 링크).
+
+- **`yazi.toml`**: 자연 정렬(`sort_by = "natural"`), 우측 파일 크기 표시(`linemode = "size"`), 숨김 파일 기본 표시(`show_hidden = true`) 활성화.
+- **`keymap.toml`**: 내장 Vim 모션 단축키를 유지하면서 확장할 수 있는 `prepend_keymap` 레이어 구조 (`~` 또는 `F1`으로 전체 단축키 조회).
+- **`theme.toml`**: `tmux.conf`와 어우러지도록 터미널 기본 투명 배경(`bg = "reset"`), ANSI 팔레트, 평면 인디케이터를 사용한 미니멀 테마.
+
+> **참고 (Windows)**: 정확한 MIME 타입 감지를 위해 `YAZI_FILE_ONE` 환경 변수를 Git for Windows에 포함된 `file.exe`(예: `C:\Program Files\Git\usr\bin\file.exe`)로 지정하세요.
 
 ---
 

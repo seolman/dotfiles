@@ -1,0 +1,29 @@
+# ============================================================================
+# Yazi Keybindings Configuration
+# ============================================================================
+# Target paths via chezmoi:
+#   - Linux / macOS: ~/.config/yazi/keymap.toml
+#   - Windows:       %AppData%\yazi\config\keymap.toml (symlinked to ~/.config/yazi)
+# Reference: https://yazi-rs.github.io/docs/configuration/keymap
+#
+# Use `prepend_keymap` (higher priority than built-in defaults) or
+# `append_keymap` (lower priority) to extend Yazi without overwriting defaults.
+# Press `~` or `<F1>` inside Yazi to inspect all active keybindings.
+# ============================================================================
+#:schema https://yazi-rs.github.io/schemas/keymap.json
+
+[mgr]
+prepend_keymap = [
+  # Drop into an interactive shell in the current working directory:
+  # { on = "!", run = 'shell "$SHELL" --block', desc = "Open $SHELL here", for = "unix" },
+  # { on = "!", run = "shell pwsh --block", desc = "Open PowerShell here", for = "windows" },
+]
+
+# Other available keymap layers (all support `prepend_keymap` and `append_keymap`):
+# [tasks]   - Task manager (`w`)
+# [spot]    - File information spotter (`<Tab>`)
+# [pick]    - Interactive picker (`O` / "Open with")
+# [input]   - Input prompts (create, rename, filter, find, search, shell)
+# [confirm] - Confirmation dialogs (trash, delete, overwrite, quit)
+# [cmp]     - Path/command completion popup
+# [help]    - Help menu (`~` / `<F1>`)

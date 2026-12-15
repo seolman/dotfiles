@@ -21,8 +21,11 @@ Cross-platform dotfiles managed with **chezmoi**, prioritizing **Windows** first
 ├── README.md                   # Documentation (English)
 ├── README.KO.md                # Documentation (Korean)
 ├── AppData/
-│   └── Local/
-│       └── symlink_nvim.tmpl   # Windows symlink (~/AppData/Local/nvim -> ~/.config/nvim)
+│   ├── Local/
+│   │   └── symlink_nvim.tmpl   # Windows symlink (~/AppData/Local/nvim -> ~/.config/nvim)
+│   └── Roaming/
+│       └── yazi/
+│           └── symlink_config.tmpl # Windows symlink (~/AppData/Roaming/yazi/config -> ~/.config/yazi)
 ├── browser/
 │   └── vimium-c.json           # Vimium C extension settings backup (manual Export/Import)
 └── dot_config/
@@ -39,8 +42,12 @@ Cross-platform dotfiles managed with **chezmoi**, prioritizing **Windows** first
     │       │   └── lsp.lua
     │       └── plugins/
     │           └── init.lua
-    └── tmux/
-        └── tmux.conf           # Linux tmux config (~/.config/tmux/tmux.conf)
+    ├── tmux/
+    │   └── tmux.conf           # Linux tmux config (~/.config/tmux/tmux.conf)
+    └── yazi/                   # Yazi config (~/.config/yazi)
+        ├── yazi.toml
+        ├── keymap.toml
+        └── theme.toml
 ```
 
 ---
@@ -96,6 +103,18 @@ Pure built-in tmux configuration with Vim motions, zero external plugins, TrueCo
 | `Prefix` + `M-h` / `M-l` | Swap window left / right |
 | `Prefix` + `[` or `Esc` | Enter Vi copy mode (`v` char, `V` line, `C-v` block, `y` yank) |
 | `Prefix` + `r` | Reload `~/.config/tmux/tmux.conf` |
+
+---
+
+## Yazi (Linux & Windows)
+
+Terminal file manager configuration (`~/.config/yazi`, symlinked from `%AppData%\yazi\config` on Windows) built on Yazi's additive override model with JSON schema validation headers (`#:schema`).
+
+- **`yazi.toml`**: Natural file sorting (`sort_by = "natural"`), file size column (`linemode = "size"`), and hidden files enabled (`show_hidden = true`).
+- **`keymap.toml`**: Extensible `prepend_keymap` layer preserving Yazi's built-in Vim motions (`~` or `F1` to inspect all bindings).
+- **`theme.toml`**: Minimal transparent-background theme (`bg = "reset"`) using the terminal's ANSI palette and flat indicators to match `tmux.conf`.
+
+> **Note (Windows)**: Set the `YAZI_FILE_ONE` environment variable to Git for Windows' `file.exe` (e.g., `C:\Program Files\Git\usr\bin\file.exe`) for accurate MIME-type detection.
 
 ---
 

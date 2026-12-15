@@ -1,0 +1,150 @@
+# ============================================================================
+# Yazi Color Scheme Configuration (Minimal Transparent / Terminal ANSI)
+# ============================================================================
+# Target paths via chezmoi:
+#   - Linux / macOS: ~/.config/yazi/theme.toml
+#   - Windows:       %AppData%\yazi\config\theme.toml (symlinked to ~/.config/yazi)
+# Reference: https://yazi-rs.github.io/docs/configuration/theme
+#
+# Styled to match `dot_config/tmux/tmux.conf`:
+#   - Preserves native/transparent terminal background (`bg = "reset"`)
+#   - Uses terminal ANSI palette (`cyan` active, `darkgray` subtle borders/tabs,
+#     `green` normal, `yellow` visual/select, `red` unset/alert)
+#   - Removes rounded powerline pill caps for clean, flat bars and indicators
+# ============================================================================
+#:schema https://yazi-rs.github.io/schemas/theme.json
+
+# [flavor]
+# dark  = ""
+# light = ""
+
+[app]
+# Leave empty so Yazi does not emit OSC 11 to override terminal background
+overall = {}
+
+[mgr]
+cwd = { fg = "cyan", bold = true }
+
+# Find
+find_keyword  = { fg = "yellow", bold = true, underline = true }
+find_position = { fg = "magenta", bg = "reset", bold = true }
+
+# Symlink
+symlink_target = { fg = "darkgray", italic = true }
+
+# Marker (thin vertical edge bar on transparent background)
+marker_copied   = { fg = "green", bold = true }
+marker_cut      = { fg = "red", bold = true }
+marker_marked   = { fg = "cyan", bold = true }
+marker_selected = { fg = "yellow", bold = true }
+marker_symbol   = "│"
+
+# Header count badges (transparent background)
+count_copied   = { fg = "green", bg = "reset", bold = true }
+count_cut      = { fg = "red", bg = "reset", bold = true }
+count_selected = { fg = "yellow", bg = "reset", bold = true }
+
+# Pane dividers
+border_symbol = "│"
+border_style  = { fg = "darkgray" }
+
+[tabs]
+active    = { fg = "cyan", bg = "reset", bold = true }
+inactive  = { fg = "darkgray", bg = "reset" }
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+[mode]
+normal_main = { fg = "green", bg = "reset", bold = true }
+normal_alt  = { fg = "darkgray", bg = "reset" }
+
+select_main = { fg = "yellow", bg = "reset", bold = true }
+select_alt  = { fg = "darkgray", bg = "reset" }
+
+unset_main  = { fg = "red", bg = "reset", bold = true }
+unset_alt   = { fg = "darkgray", bg = "reset" }
+
+[indicator]
+parent  = { reversed = true }
+current = { reversed = true }
+preview = { underline = true }
+padding = { open = "▐", close = "▌" }
+
+[status]
+overall   = { bg = "reset" }
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+# Permissions
+perm_sep   = { fg = "darkgray" }
+perm_type  = { fg = "cyan" }
+perm_read  = { fg = "yellow" }
+perm_write = { fg = "red" }
+perm_exec  = { fg = "green" }
+
+# Progress
+progress_label  = { bold = true }
+progress_normal = { fg = "cyan", bg = "reset" }
+progress_error  = { fg = "red", bg = "reset" }
+
+[which]
+border          = { fg = "cyan" }
+cols            = 3
+mask            = {}
+cand            = { fg = "cyan", bold = true }
+rest            = { fg = "darkgray" }
+desc            = {}
+separator       = " -> "
+separator_style = { fg = "darkgray" }
+
+[confirm]
+border  = { fg = "cyan" }
+title   = { fg = "cyan", bold = true }
+body    = {}
+list    = {}
+btn_yes = { fg = "yellow", bold = true, reversed = true }
+btn_no  = {}
+
+[spot]
+border   = { fg = "cyan" }
+title    = { fg = "cyan", bold = true }
+tbl_col  = { fg = "cyan", bold = true }
+tbl_cell = { fg = "yellow", reversed = true }
+
+[notify]
+title_info  = { fg = "green", bold = true }
+title_warn  = { fg = "yellow", bold = true }
+title_error = { fg = "red", bold = true }
+
+[pick]
+border   = { fg = "cyan" }
+active   = { fg = "cyan", bold = true }
+inactive = {}
+
+[input]
+border   = { fg = "cyan" }
+title    = { fg = "cyan", bold = true }
+value    = {}
+selected = { reversed = true }
+
+[cmp]
+border   = { fg = "cyan" }
+active   = { reversed = true }
+inactive = {}
+
+[tasks]
+border  = { fg = "cyan" }
+title   = { fg = "cyan", bold = true }
+hovered = { fg = "cyan", bold = true, reversed = true }
+
+[help]
+border  = { fg = "cyan" }
+chord   = { fg = "cyan", bold = true }
+action  = {}
+hovered = { reversed = true, bold = true }
+
+# [icon]
+# Built-in nvim-web-devicons are active by default. Extend with prepend_*/append_*:
+# prepend_dirs = [
+#   { name = "dotfiles", text = "", fg = "cyan" },
+# ]
