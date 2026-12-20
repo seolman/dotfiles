@@ -94,11 +94,16 @@ vim.lsp.config("lua_ls", {
     Lua = {
       runtime = {
         version = "LuaJIT",
+        path = { "lua/?.lua", "lua/?/init.lua" },
+      },
+      diagnostics = {
+        globals = { "vim" },
       },
       workspace = {
         checkThirdParty = false,
         library = {
           vim.env.VIMRUNTIME,
+          "${3rd}/luv/library",
         },
       },
     },
