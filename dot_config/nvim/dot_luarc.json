@@ -8,6 +8,9 @@
   "diagnostics.globals": [
     "vim"
   ],
+  "diagnostics.disable": [
+    "assign-type-mismatch"
+  ],
   "workspace.checkThirdParty": false,
   "workspace.library": [
     "$VIMRUNTIME",
