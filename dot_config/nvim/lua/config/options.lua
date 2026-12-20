@@ -129,7 +129,7 @@ local opt = vim.opt
 -- opt.cinwords = "if,else,while,do,for,switch"
 
 -- 'clipboard' ('cb') - use the clipboard as the unnamed register
-opt.clipboard = "unnamedplus"
+-- opt.clipboard = ""
 
 -- 'cmdheight' ('ch') - number of lines to use for the command-line
 opt.cmdheight = 0
