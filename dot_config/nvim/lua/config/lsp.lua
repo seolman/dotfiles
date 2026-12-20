@@ -86,32 +86,7 @@ vim.lsp.config("*", {
 })
 
 -- ============================================================================
--- 3. Per-Server Overrides
--- ============================================================================
--- Configure Lua Language Server to recognize the `vim` global and Neovim runtime
-vim.lsp.config("lua_ls", {
-  settings = {
-    Lua = {
-      runtime = {
-        version = "LuaJIT",
-        path = { "lua/?.lua", "lua/?/init.lua" },
-      },
-      diagnostics = {
-        globals = { "vim" },
-      },
-      workspace = {
-        checkThirdParty = false,
-        library = {
-          vim.env.VIMRUNTIME,
-          "${3rd}/luv/library",
-        },
-      },
-    },
-  },
-})
-
--- ============================================================================
--- 4. Enable Language Servers
+-- 3. Enable Language Servers
 -- ============================================================================
 local enabled_configs = {}
 for _, srv in ipairs(servers) do
