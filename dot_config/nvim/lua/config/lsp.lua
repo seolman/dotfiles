@@ -133,7 +133,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
       vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { buffer = ev.buf, desc = "LSP: Go to declaration" })
     end
     if client:supports_method("textDocument/hover") then
-      vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = ev.buf, desc = "LSP: Hover documentation" })
+      vim.keymap.set("n", "K", function()
+        vim.lsp.buf.hover({ max_width = 80, max_height = 20 })
+      end, { buffer = ev.buf, desc = "LSP: Hover documentation" })
     end
 
     -- Enable native LSP auto-completion (:h vim.lsp.completion)
