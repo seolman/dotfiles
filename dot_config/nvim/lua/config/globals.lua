@@ -16,12 +16,7 @@ g.mapleader = " "
 g.maplocalleader = " "
 
 -- ============================================================================
--- 2. Clipboard Provider (:h clipboard-osc52)
--- ============================================================================
-g.clipboard = "osc52"
-
--- ============================================================================
--- 3. Netrw Built-in File Explorer (:h netrw-var)
+-- 2. Netrw Built-in File Explorer (:h netrw-var)
 -- ============================================================================
 -- All netrw variables below are commented out with their default values.
 -- Uncomment and change values as needed.
