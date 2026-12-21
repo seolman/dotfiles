@@ -18,9 +18,7 @@ g.maplocalleader = " "
 -- ============================================================================
 -- 2. Clipboard Provider (:h clipboard-osc52)
 -- ============================================================================
-if vim.env.SSH_TTY then
-  g.clipboard = "osc52"
-end
+g.clipboard = "osc52"
 
 -- ============================================================================
 -- 3. Netrw Built-in File Explorer (:h netrw-var)
