@@ -63,6 +63,7 @@ local servers = {
   { config = "marksman",       bin = "marksman",                    mason = "marksman" },
   { config = "markdown_oxide", bin = "markdown-oxide",              mason = "markdown-oxide" },
   { config = "jsonls",         bin = "vscode-json-language-server", mason = "json-lsp" },
+  { config = "yamlls",         bin = "yaml-language-server",        mason = "yaml-language-server" },
 }
 
 -- Auto-install missing servers via Mason only when not present in system PATH
