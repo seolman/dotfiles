@@ -1,15 +1,7 @@
--- macOS: uses code-2026's built-in `background = "sync"`.
--- Windows: reads `AppsUseLightTheme` from the registry and syncs on FocusGained.
--- Linux:
---   - Headless (no DISPLAY/WAYLAND_DISPLAY): defaults to `"dark"`.
---   - GUI (GNOME, KDE, standalone WM/compositor): queries XDG Desktop Portal
---     (`gdbus`) first, then `gsettings` (`prefer-dark`/`prefer-light`), falling
---     back to `"dark"`, and syncs on FocusGained.
-
-local ok, code2026 = pcall(require, "code-2026")
-if not ok then
-  return
-end
+local config = {
+  mode = "auto", -- "auto" (follow OS theme) | "dark" | "light"
+  theme = { dark = "dark-2026", light = "light-2026" }, -- or a single name, e.g. "gruvbox"
+}
 
 local function detect_windows_theme()
   local res = vim.system({
@@ -26,8 +18,15 @@ local function detect_windows_theme()
   return "dark"
 end
 
+local function detect_macos_theme()
+  local res = vim.system({ "defaults", "read", "-g", "AppleInterfaceStyle" }, { text = true }):wait()
+  if res.code == 0 and res.stdout and res.stdout:match("Dark") then
+    return "dark"
+  end
+  return "light"
+end
+
 local function detect_linux_theme()
-  -- 1. XDG Desktop Portal (GNOME, KDE Plasma, Hyprland, Sway, etc.)
   if vim.fn.executable("gdbus") == 1 then
     local res = vim.system({
       "gdbus",
@@ -52,7 +51,6 @@ local function detect_linux_theme()
     end
   end
 
-  -- 2. GNOME / GTK fallback via gsettings (only explicit prefer-dark/prefer-light)
   if vim.fn.executable("gsettings") == 1 then
     local res = vim.system({
       "gsettings",
@@ -73,31 +71,44 @@ local function detect_linux_theme()
   return "dark"
 end
 
-local function setup_with_focus_sync(detect_fn)
-  local current = detect_fn()
-  code2026.setup({ background = current })
-  code2026.load()
-
-  vim.api.nvim_create_autocmd("FocusGained", {
-    group = vim.api.nvim_create_augroup("Code2026ThemeSync", { clear = true }),
-    callback = function()
-      local next_theme = detect_fn()
-      if next_theme ~= current then
-        current = next_theme
-        code2026.setup({ background = current })
-      end
-    end,
-  })
+local function apply_theme(variant)
+  local scheme = type(config.theme) == "table" and config.theme[variant] or config.theme
+  if not scheme or scheme == "" then
+    return
+  end
+  vim.o.background = variant
+  pcall(vim.cmd.colorscheme, scheme)
 end
 
-if vim.fn.has("mac") == 1 then
-  code2026.setup({ background = "sync" })
-  code2026.load()
-elseif vim.fn.has("win32") == 1 then
-  setup_with_focus_sync(detect_windows_theme)
-elseif not vim.env.DISPLAY and not vim.env.WAYLAND_DISPLAY then
-  code2026.setup({ background = "dark" })
-  code2026.load()
-else
-  setup_with_focus_sync(detect_linux_theme)
+if config.mode == "dark" or config.mode == "light" then
+  apply_theme(config.mode)
+  return
 end
+
+local detect_fn
+if vim.fn.has("win32") == 1 then
+  detect_fn = detect_windows_theme
+elseif vim.fn.has("mac") == 1 then
+  detect_fn = detect_macos_theme
+elseif vim.env.DISPLAY or vim.env.WAYLAND_DISPLAY then
+  detect_fn = detect_linux_theme
+end
+
+if not detect_fn then
+  apply_theme("dark")
+  return
+end
+
+local current = detect_fn()
+apply_theme(current)
+
+vim.api.nvim_create_autocmd("FocusGained", {
+  group = vim.api.nvim_create_augroup("SystemColorschemeSync", { clear = true }),
+  callback = function()
+    local next_theme = detect_fn()
+    if next_theme ~= current then
+      current = next_theme
+      apply_theme(current)
+    end
+  end,
+})
