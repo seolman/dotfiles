@@ -74,6 +74,10 @@ local function detect_linux_theme()
 end
 
 local function setup_with_focus_sync(detect_fn)
+  local current = detect_fn()
+  code2026.setup({ background = current })
+  code2026.load()
+
   vim.api.nvim_create_autocmd("FocusGained", {
     group = vim.api.nvim_create_augroup("Code2026ThemeSync", { clear = true }),
     callback = function()
