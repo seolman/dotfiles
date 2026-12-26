@@ -1,9 +1,5 @@
--- ============================================================================
--- Minimal Native Image Viewer (Neovim 0.13 `vim.ui.img`)
--- ============================================================================
 -- Renders `.png` files directly in terminals supporting the Kitty Graphics
 -- Protocol via Neovim's experimental `vim.ui.img` API.
--- ============================================================================
 
 if not (vim.ui and vim.ui.img) then
   return

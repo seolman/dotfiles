@@ -1,53 +1,5 @@
--- ============================================================================
--- Neovim Native LSP Configuration (Neovim 0.11+ / 0.13)
--- ============================================================================
 -- Reference: :h lsp, :h lsp-defaults, :h vim.lsp.config(), :h vim.lsp.enable()
---
--- ============================================================================
--- Built-in Default Keymaps (:h lsp-defaults, :h diagnostic-defaults)
--- ============================================================================
--- Neovim provides the following keymaps out of the box (no custom mapping needed):
---
--- [Global LSP Keymaps]
---   grn          (Normal)          vim.lsp.buf.rename()           Rename symbol
---   gra          (Normal, Visual)  vim.lsp.buf.code_action()      Code actions
---   grr          (Normal)          vim.lsp.buf.references()       List references in quickfix
---   gri          (Normal)          vim.lsp.buf.implementation()   List implementations
---   grt          (Normal)          vim.lsp.buf.type_definition()  Jump to type definition
---   grx          (Normal)          vim.lsp.codelens.run()         Run CodeLens on current line
---   gO           (Normal)          vim.lsp.buf.document_symbol()  List document symbols in loclist
---   <C-s>        (Insert, Select)  vim.lsp.buf.signature_help()   Show signature help
---   an / in      (Visual, Op-pend) vim.lsp.buf.selection_range()  Expand/shrink selection (fallback when treesitter is inactive)
---
--- [Buffer-local LSP Defaults (set automatically on LspAttach)]
---   K            (Normal)          vim.lsp.buf.hover()            Hover documentation
---   <C-]>        (Normal)          Jump to definition via 'tagfunc' (vim.lsp.tagfunc)
---   <C-w>]       (Normal)          Split window and jump to definition via 'tagfunc'
---   gq           (Normal, Visual)  Format lines via 'formatexpr' (vim.lsp.formatexpr)
---   <C-x><C-o>   (Insert)          Trigger LSP completion via 'omnifunc' (vim.lsp.omnifunc)
---   gx           (Normal)          Open document links (textDocument/documentLink)
---
--- [Built-in Diagnostic Keymaps (:h diagnostic-defaults)]
---   ]d / [d      (Normal)          Jump to next / previous diagnostic
---   ]D / [D      (Normal)          Jump to last / first diagnostic in buffer
---   <C-w>d       (Normal)          Show diagnostics under cursor in a floating window
---
--- [Built-in LSP Commands (:h lsp-commands)]
---   :lsp enable [name]             Enable LSP config
---   :lsp disable [name]            Disable LSP config
---   :lsp restart [name]            Restart active LSP client(s)
---   :lsp stop [name]               Stop active LSP client(s)
---   :checkhealth vim.lsp           Inspect active LSP clients and configurations
---   :Mason                         Open Mason package manager UI
--- ============================================================================
 
--- ============================================================================
--- 1. Hybrid Mason Setup (System-First + Mason Fallback)
--- ============================================================================
--- `PATH = "append"` places Mason's bin directory at the END of PATH.
--- If a language server is already installed on the system (e.g., via rustup,
--- winget, scoop, brew, apt), Neovim uses the system binary first; otherwise
--- it falls back to the Mason-managed binary.
 require("mason").setup({
   PATH = "append",
 })
@@ -79,25 +31,16 @@ mr.refresh(function()
   end
 end)
 
--- ============================================================================
--- 2. Global / Wildcard Server Configuration
--- ============================================================================
 vim.lsp.config("*", {
   root_markers = { ".git" },
 })
 
--- ============================================================================
--- 3. Enable Language Servers
--- ============================================================================
 local enabled_configs = {}
 for _, srv in ipairs(servers) do
   table.insert(enabled_configs, srv.config)
 end
 vim.lsp.enable(enabled_configs)
 
--- ============================================================================
--- 5. Native LSP Features on Attach (:h LspAttach)
--- ============================================================================
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("native_lsp_attach", { clear = true }),
   callback = function(ev)

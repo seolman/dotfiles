@@ -1,23 +1,12 @@
--- ============================================================================
--- Neovim Global Variables (vim.g)
--- ============================================================================
 -- Unlike vim.opt (:set), vim.g (:let g:...) sets global variables used by
 -- Neovim mappings (mapleader) and built-in/external plugins (e.g., netrw).
 -- Must be loaded BEFORE keymaps and plugins.
--- ============================================================================
 
 local g = vim.g
 
--- ============================================================================
--- 1. Leader Keys (:h mapleader, :h maplocalleader)
--- ============================================================================
--- Default in Neovim is "\" (backslash). Space (" ") is set as leader below.
 g.mapleader = " "
 g.maplocalleader = " "
 
--- ============================================================================
--- 2. Netrw Built-in File Explorer (:h netrw-var)
--- ============================================================================
 -- All netrw variables below are commented out with their default values.
 -- Uncomment and change values as needed.
 

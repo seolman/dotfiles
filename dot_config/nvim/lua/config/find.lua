@@ -1,10 +1,6 @@
--- ============================================================================
--- Native Fuzzy File Finder (:h 'findfunc')
--- ============================================================================
 -- Lists project files using `rg` (or `fd` / built-in `globpath` fallback) and
 -- filters them with Neovim's built-in `vim.fn.matchfuzzy()`.
 -- Normalizes path separators to `/` so `:find` works identically on Windows.
--- ============================================================================
 
 local function normalize_paths(paths)
   return vim.tbl_map(function(path)

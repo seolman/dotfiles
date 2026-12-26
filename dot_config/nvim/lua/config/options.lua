@@ -1,10 +1,6 @@
--- ============================================================================
--- Neovim Options Reference (:h option-list / quickref.txt)
--- ============================================================================
 -- All options below are listed in alphabetical order matching :h option-list
 -- with their Neovim (Windows) default values commented out.
 -- To customize an option, uncomment the line and modify its value.
--- ============================================================================
 
 local opt = vim.opt
 

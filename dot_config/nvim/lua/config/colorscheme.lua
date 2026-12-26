@@ -1,6 +1,3 @@
--- ============================================================================
--- Colorscheme (code-2026)
--- ============================================================================
 -- macOS: uses code-2026's built-in `background = "sync"`.
 -- Windows: reads `AppsUseLightTheme` from the registry and syncs on FocusGained.
 -- Linux:
@@ -8,7 +5,6 @@
 --   - GUI (GNOME, KDE, standalone WM/compositor): queries XDG Desktop Portal
 --     (`gdbus`) first, then `gsettings` (`prefer-dark`/`prefer-light`), falling
 --     back to `"dark"`, and syncs on FocusGained.
--- ============================================================================
 
 local ok, code2026 = pcall(require, "code-2026")
 if not ok then
@@ -78,10 +74,6 @@ local function detect_linux_theme()
 end
 
 local function setup_with_focus_sync(detect_fn)
-  local current = detect_fn()
-  code2026.setup({ background = current })
-  code2026.load()
-
   vim.api.nvim_create_autocmd("FocusGained", {
     group = vim.api.nvim_create_augroup("Code2026ThemeSync", { clear = true }),
     callback = function()
