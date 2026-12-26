@@ -73,9 +73,8 @@ rex.bind("ctrl+g>z", "pane.zoom")
 rex.bind("ctrl+g>x", "pane.close")
 rex.bind("ctrl+g>w", "pane.go_to")
 rex.bind("ctrl+g>[", "pane.copy_mode.enter")
-rex.bind("ctrl+g>shift+s", "session.switch")
 rex.bind("ctrl+g>shift+4", "session.rename")
-rex.bind("ctrl+shift+s", "client.sidebar.toggle")
+rex.bind("ctrl+g>shift+s", "client.sidebar.toggle")
 
 rex.action({
   name = "toggle_floating_pane",
